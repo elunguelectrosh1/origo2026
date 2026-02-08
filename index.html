@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Origo Primary School - Where Learning Begins</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --maroon: #800020;
+            --maroon-light: #a52a4a;
+            --maroon-dark: #5c0016;
+            --white: #ffffff;
+            --cream: #fef9f5;
+            --accent-yellow: #ffd166;
+            --accent-blue: #4ecdc4;
+            --accent-pink: #ff6b9d;
+            --shadow: 0 8px 30px rgba(128, 0, 32, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--cream);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Floating shapes background */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .shape:nth-child(1) {
+            top: 10%;
+            left: 10%;
+            width: 80px;
+            height: 80px;
+            background: var(--accent-yellow);
+            border-radius: 50%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            width: 100px;
+            height: 100px;
+            background: var(--accent-blue);
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            animation-delay: 3s;
+        }
+
+        .shape:nth-child(3) {
+            bottom: 20%;
+            left: 20%;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-pink);
+            transform: rotate(45deg);
+            animation-delay: 6s;
+        }
+
+        .shape:nth-child(4) {
+            top: 30%;
+            right: 25%;
+            width: 70px;
+            height: 70px;
+            background: var(--maroon);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            animation-delay: 9s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(20px, -20px) rotate(10deg); }
+            50% { transform: translate(-15px, 15px) rotate(-10deg); }
+            75% { transform: translate(15px, 10px) rotate(5deg); }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-light) 100%);
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--white);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .logo-img {
+            height: 60px;
+            width: auto;
+            filter: brightness(1.1);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.3s ease;
+            display: inline-block;
+        }
+
+        .nav-links a:hover {
+            transform: translateY(-3px);
+            color: var(--accent-yellow);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--maroon-light) 0%, var(--maroon) 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            right: 0;
+            height: 100px;
+            background: var(--cream);
+            border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-logo {
+            height: 120px;
+            width: auto;
+            margin-bottom: 1.5rem;
+            filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.2));
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .hero h1 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 0 rgba(0, 0, 0, 0.1);
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: var(--white);
+            margin-bottom: 2rem;
+            animation: slideDown 0.8s ease-out 0.2s both;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--accent-yellow);
+            color: var(--maroon-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+            transition: all 0.3s ease;
+            animation: slideDown 0.8s ease-out 0.4s both;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 209, 102, 0.4);
+        }
+
+        /* Section Styles */
+        section {
+            max-width: 1200px;
+            margin: 4rem auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.8rem;
+            color: var(--maroon);
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-yellow), var(--accent-pink));
+            border-radius: 10px;
+        }
+
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 3rem;
+        }
+
+        .about-text h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            color: var(--maroon);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            border-radius: 30px;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s ease;
+        }
+
+        .about-image:hover {
+            transform: rotate(-2deg) scale(1.02);
+        }
+
+        .about-image-placeholder {
+            font-size: 8rem;
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        /* Programs Section */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-top: 5px solid var(--maroon);
+        }
+
+        .program-card:nth-child(2) {
+            border-top-color: var(--accent-yellow);
+        }
+
+        .program-card:nth-child(3) {
+            border-top-color: var(--accent-blue);
+        }
+
+        .program-card:nth-child(4) {
+            border-top-color: var(--accent-pink);
+        }
+
+        .program-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(128, 0, 32, 0.2);
+        }
+
+        .program-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .program-card h3 {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.5rem;
+            color: var(--maroon);
+            margin-bottom: 0.5rem;
+        }
+
+        .program-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* Admissions Section */
+        .admissions {
+            background: linear-gradient(135deg, var(--maroon) 0%, var(--maroon-light) 100%);
+            border-radius: 30px;
+            padding: 4rem 3rem;
+            color: var(--white);
+            text-align: center;
+            box-shadow: var(--shadow);
+        }
+
+        .admissions h2 {
+            color: var(--white);
+        }
+
+        .admissions h2::after {
+            background: var(--accent-yellow);
+        }
+
+        .admissions-content {
+            max-width: 700px;
+            margin: 2rem auto;
+        }
+
+        .admissions-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .admissions-button {
+            background: var(--accent-yellow);
+            color: var(--maroon-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            box-shadow: 0 8px 20px rgba(255, 209, 102, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .admissions-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(255, 209, 102, 0.4);
+        }
+
+        /* Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+
+        .contact-item h4 {
+            font-family: 'Fredoka', sans-serif;
+            color: var(--maroon);
+            margin-bottom: 0.3rem;
+        }
+
+        .contact-item p {
+            color: #666;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: #1877f2;
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .social-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(24, 119, 242, 0.3);
+        }
+
+        .map-placeholder {
+            background: linear-gradient(135deg, var(--accent-blue), var(--accent-pink));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 400px;
+            font-size: 4rem;
+            box-shadow: var(--shadow);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--maroon-dark);
+            color: var(--white);
+            padding: 3rem 2rem 1rem;
+            margin-top: 6rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            height: 80px;
+            width: auto;
+            margin-bottom: 1rem;
+            filter: brightness(1.2);
+        }
+
+        .principal-signature {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .programs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">
+                <img src="LOGO_ORIGO.png" alt="Origo Primary School Logo" class="logo-img">
+                <span>Origo Primary</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#programs">Programs</a></li>
+                <li><a href="#admissions">Admissions</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <img src="LOGO_ORIGO.png" alt="Origo Primary School Logo" class="hero-logo">
+            <h1>Origo Primary School</h1>
+            <p>Where Every Child's Learning Journey Begins ✨</p>
+            <a href="#admissions" class="cta-button">Enroll Your Child Today</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Our School</h2>
+        <div class="about-grid">
+            <div class="about-text">
+                <h3>Welcome to Origo Primary School!</h3>
+                <p>At Origo Primary School, we believe that every child is unique and deserves an education that nurtures their individual talents, curiosity, and love for learning.</p>
+                <p>Our dedicated team of educators creates a warm, supportive environment where children feel safe to explore, ask questions, and grow both academically and personally.</p>
+                <p>Under the leadership of our principal, Miss Beverley Benz, we are committed to providing excellence in education while fostering creativity, critical thinking, and strong character values.</p>
+            </div>
+            <div class="about-image">
+                <div class="about-image-placeholder">🎨</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="programs">
+        <h2 class="section-title">Our Programs</h2>
+        <div class="programs-grid">
+            <div class="program-card">
+                <div class="program-icon">📖</div>
+                <h3>Literacy & Language</h3>
+                <p>Building strong reading, writing, and communication skills through engaging, age-appropriate activities and personalized instruction.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🔢</div>
+                <h3>Mathematics</h3>
+                <p>Developing problem-solving abilities and mathematical thinking through hands-on learning and real-world applications.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🌍</div>
+                <h3>Science & Discovery</h3>
+                <p>Encouraging curiosity about the world through experiments, exploration, and interactive learning experiences.</p>
+            </div>
+            <div class="program-card">
+                <div class="program-icon">🎭</div>
+                <h3>Arts & Creativity</h3>
+                <p>Nurturing self-expression through music, visual arts, drama, and creative activities that inspire imagination.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="admissions" class="admissions">
+        <h2 class="section-title">Admissions Information</h2>
+        <div class="admissions-content">
+            <p>We welcome new students throughout the year! Our admissions process is designed to be simple and welcoming for all families.</p>
+            <p>Join the Origo Primary School family and give your child the gift of quality education in a nurturing, stimulating environment.</p>
+            <a href="#contact" class="admissions-button">Get in Touch to Apply</a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Contact & Location</h2>
+        <div class="contact-grid">
+            <div class="contact-info">
+                <div class="contact-item">
+                    <div class="contact-icon">👩‍🏫</div>
+                    <div>
+                        <h4>Principal</h4>
+                        <p>Miss Beverley Benz</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <h4>Address</h4>
+                        <p>Origo Primary School<br>Block B, Rehoboth<br>Namibia</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <h4>Get in Touch</h4>
+                        <p>Visit us or reach out through our social media</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="https://www.facebook.com/origoprimaryschool" target="_blank" class="social-button">
+                        <span>📘</span> Follow us on Facebook
+                    </a>
+                </div>
+            </div>
+            <div class="map-placeholder">
+                📌
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <img src="LOGO_ORIGO.png" alt="Origo Primary School Logo" class="footer-logo">
+            <p class="principal-signature">- Miss Beverley Benz, Principal</p>
+            <p>&copy; 2026 Origo Primary School. Where Learning Begins. ✨</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe program cards
+        document.querySelectorAll('.program-card').forEach((card, index) => {
+            card.style.animationDelay = `${index * 0.1}s`;
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>
